@@ -1,0 +1,429 @@
+{# <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - Movie Recommendation System</title>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 100%);
+      color: #000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      padding: 12px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #0000ff, #00bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    nav a {
+      margin-left: 24px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #000;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s ease;
+    }
+    nav a:hover, nav a:focus {
+      color: #0000ff;
+    }
+    main {
+      margin-top: 80px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 48px 40px;
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 12px 28px rgba(0, 0, 255, 0.15);
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 24px;
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0000ff, #00bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: text;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #000;
+      user-select: text;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #0000ff;
+    }
+    button {
+      padding: 14px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #0000ff, #00bfff);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+    button:hover,
+    button:focus {
+      background: linear-gradient(135deg, #06b6d4, #0000ff);
+      outline: none;
+    }
+    .login-link {
+      margin-top: 16px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+    }
+    .login-link a {
+      color: #0000ff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .login-link a:hover,
+    .login-link a:focus {
+      text-decoration: underline;
+      outline: none;
+    }
+    .flash {
+      margin-bottom: 16px;
+      font-weight: 600;
+      color: #dc2626; /* red for error */
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('home') }}" class="logo" aria-label="MovieRecSys Home">MovieRecSys</a>
+    <nav>
+      <a href="">Home</a>
+      <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+  </header>
+
+  <main role="main" aria-labelledby="registerTitle">
+    <h1 id="registerTitle">Create a New Account</h1>
+
+
+
+    <form method="POST" action="{{ url_for('register') }}" novalidate>
+      <label for="full_name">Full Name</label>
+      <input 
+        type="text" 
+        id="full_name" 
+        name="full_name" 
+        placeholder="Your full name" 
+        required 
+        autocomplete="name" 
+        aria-required="true"
+      />
+
+      <label for="email">Email address</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        placeholder="you@example.com" 
+        required 
+        autocomplete="email" 
+        aria-required="true"
+      />
+
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        placeholder="Create a password" 
+        required 
+        autocomplete="new-password" 
+        aria-required="true"
+      />
+
+       <label for="password">Confirm Password</label>
+      <input 
+        type="password" 
+        id="confirm password" 
+        name="confirm password" 
+        placeholder="confirm your password" 
+        required 
+        autocomplete="new-password" 
+        aria-required="true"
+      />
+
+      
+
+
+    <p class="login-link">
+      Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+    </p>
+  </main>
+</body>
+</html> #}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - Movie Recommendation System</title>
+  <style>
+    /* Your existing styles */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 100%);
+      color: #000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      padding: 12px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #0000ff, #00bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    nav a {
+      margin-left: 24px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #000;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s ease;
+    }
+    nav a:hover, nav a:focus {
+      color: #0000ff;
+    }
+    main {
+      margin-top: 80px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 48px 40px;
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 12px 28px rgba(0, 0, 255, 0.15);
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 24px;
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0000ff, #00bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: text;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #000;
+      user-select: text;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #0000ff;
+    }
+    button {
+      padding: 14px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #0000ff, #00bfff);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+    button:hover,
+    button:focus {
+      background: linear-gradient(135deg, #06b6d4, #0000ff);
+      outline: none;
+    }
+    .login-link {
+      margin-top: 16px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+    }
+    .login-link a {
+      color: #0000ff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .login-link a:hover,
+    .login-link a:focus {
+      text-decoration: underline;
+      outline: none;
+    }
+    .error-message {
+      margin-bottom: 16px;
+      font-weight: 600;
+      color: #dc2626; /* red for error */
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('home') }}" class="logo" aria-label="MovieRecSys Home">MovieRecSys</a>
+    <nav>
+      <a href="">Home</a>
+      <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+  </header>
+
+  <main role="main" aria-labelledby="registerTitle">
+    <h1 id="registerTitle">Create a New Account</h1>
+
+    {% if error %}
+      <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('register') }}" novalidate>
+      <label for="full_name">Full Name</label>
+      <input 
+        type="text" 
+        id="full_name" 
+        name="full_name" 
+        placeholder="Your full name" 
+        required 
+        autocomplete="name" 
+        aria-required="true"
+        value="{{ full_name|default('') }}"
+      />
+
+      <label for="email">Email address</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        placeholder="you@example.com" 
+        required 
+        autocomplete="email" 
+        aria-required="true"
+        value="{{ email|default('') }}"
+      />
+
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        placeholder="Create a password" 
+        required 
+        autocomplete="new-password" 
+        aria-required="true"
+      />
+
+      <label for="confirm_password">Confirm Password</label>
+      <input 
+        type="password" 
+        id="confirm_password" 
+        name="confirm_password" 
+        placeholder="Confirm your password" 
+        required 
+        autocomplete="new-password" 
+        aria-required="true"
+      />
+
+      <button type="submit" aria-label="Submit registration form">Register</button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+    </p>
+  </main>
+</body>
+</html>

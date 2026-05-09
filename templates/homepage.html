@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>MovieMatch - Home</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+        }
+        header {
+            background-color: #1a73e8;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #cfd8dc;
+        }
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        form {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        input[type="text"] {
+            padding: 12px 15px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 12px 20px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0d47a1;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .movie-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 10px;
+        }
+
+        .movie-card {
+            flex: 0 0 auto;
+            width: 180px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .movie-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+        }
+        .movie-card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1rem;
+            color: #333;
+        }
+        .stars {
+            margin-top: 5px;
+        }
+        .stars button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            color: gold;
+            padding: 0 2px;
+        }
+        .stars button:hover {
+            color: darkorange;
+        }
+
+        .movie-container::-webkit-scrollbar {
+            display: none;
+        }
+        .movie-container {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;      /* Firefox */
+        }
+
+        @media (max-width: 600px) {
+            form {
+                flex-direction: column;
+            }
+            input[type="text"], button {
+                width: 100%;
+            }
+        }
+
+ .profile-btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .left-btn {
+    background-color: #007BFF; /* blue */
+    color: white;
+  }
+  .left-btn:hover {
+    background-color: #0056b3;
+  }
+
+  .right-btn {
+    background-color:  #007BFF;
+    color:white;
+    border: 2px solid #007BFF;
+  }
+  .right-btn:hover {
+    background-color:  #0056b3;
+    
+  }
+
+   .custom-footer {
+    background-color: #007BFF; /* blue background */
+    color: white; /* white text */
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 350px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .custom-footer p {
+    margin: 0;
+  }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MovieMatch</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('preference') }}">Preference</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <form method="POST" action="{{ url_for('home') }}">
+            <input type="text" name="movie" placeholder="Search for a movie..." value="{{ movie }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+  <a href="{{ url_for('my_recommendations') }}" class="profile-btn left-btn">My Recommendations</a>
+  <a href="{{ url_for('preference_recommendations') }}" class="profile-btn right-btn">Recommendations based on Preferences</a>
+</div>
+
+        {% if recommendations %}
+            <h2>Recommended Movies for You</h2>
+            <div class="movie-container">
+                {% for rec in recommendations %}
+                    <div class="movie-card">
+                        <img src="{{ rec.poster }}" alt="{{ rec.title }}">
+                        <h3>{{ rec.title }}</h3>
+                        <div class="stars">
+                            <form action="{{ url_for('rate_movie') }}" method="POST">
+                                <input type="hidden" name="movie_title" value="{{ rec.title }}">
+                                {% for star in range(1, 6) %}
+                                    <button
+                                        type="submit"
+                                        name="rating"
+                                        value="{{ star }}"
+                                        title="Rate {{ star }} star{{ 's' if star > 1 else '' }}"
+                                    >★</button>
+                                {% endfor %}
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align:center;">No recommendations to show. Try searching for a movie above.</p>
+        {% endif %}
+    </main>
+   <footer class="custom-footer">
+  <p>&copy; 2025 MovieRec. All rights reserved.</p>
+</footer>
+</body>
+</html>

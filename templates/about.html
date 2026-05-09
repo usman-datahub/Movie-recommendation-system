@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About - MovieRecSys</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+    main {
+      width: 100%;
+      max-width: 900px;
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.2);
+      line-height: 1.6;
+    }
+    p {
+      margin-bottom: 1rem;
+    }
+    footer {
+      margin-top: auto;
+      padding: 2rem;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    a.home-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s ease;
+      user-select: none;
+    }
+    a.home-link:hover,
+    a.home-link:focus {
+      border-color: #2563eb;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>About MovieRecSys</h1>
+  </header>
+  <main>
+    <p>MovieRecSys is a personalized movie recommendation system designed to help users discover movies tailored to their tastes.</p>
+    <p>Using a combination of content-based filtering and collaborative filtering techniques, MovieRecSys analyzes movie metadata, user preferences, and ratings to suggest movies you'll love.</p>
+    <p>Our goal is to make movie discovery effortless and fun by providing accurate and relevant recommendations.</p>
+    <p>Created as a project by movie enthusiasts and developers, we constantly strive to improve our recommendation algorithms and user experience.</p>
+    <a href="{{ url_for('home') }}" class="home-link" aria-label="Back to homepage">← Back to Home</a>
+  </main>
+  <footer>
+    &copy; 2024 MovieRecSys. All rights reserved.
+  </footer>
+</body>
+</html>
